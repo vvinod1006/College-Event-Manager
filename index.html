@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="College Event Manager - discover, register, and manage campus events.">
+  <title>CampusPulse | College Event Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="home">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="CampusPulse home"><span class="brand-mark">CP</span><span>Campus<span>Pulse</span></span></a>
+      <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="nav-links">
+        <a class="active" href="#home">Home</a><a href="#events">Events</a><a href="#categories">Categories</a><a href="#calendar">Calendar</a><a href="#about">About</a><a href="#contact">Contact</a>
+        <button class="theme-toggle" aria-label="Toggle dark theme">☾</button>
+        <button class="btn btn-small open-register">Register</button>
+      </div>
+    </nav>
+    <section class="hero container">
+      <div class="hero-copy">
+        <span class="eyebrow">✦ 2026 CAMPUS EXPERIENCE</span>
+        <h1>Discover Amazing <em>College Events</em></h1>
+        <p>Find your people, grow your skills, and make every moment on campus count. Your next unforgettable experience is waiting.</p>
+        <div class="hero-actions"><a class="btn" href="#events">Explore Events <span>→</span></a><button class="btn btn-ghost open-register">Register Now</button></div>
+        <div class="hero-meta"><div><strong>50+</strong><span>Events this semester</span></div><div><strong>8K+</strong><span>Campus connections</span></div></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-card card-main"><span>⚡</span><b>Innovation<br>Summit</b><small>Starts in 03 days</small></div><div class="hero-card card-side"><span>🎨</span><b>Culture Fest</b><small>10 Aug · Main Quad</small></div><div class="floating-dot">✦</div></div>
+    </section>
+  </header>
+
+  <main>
+    <section class="section container" id="categories"><div class="section-heading"><div><span class="eyebrow">EXPLORE YOUR INTERESTS</span><h2>Find your <em>crowd</em></h2></div><p>From big ideas to bright stages, there is a place for every passion on campus.</p></div><div class="category-grid" id="categoryGrid"></div></section>
+
+    <section class="section events-section" id="events"><div class="container"><div class="section-heading"><div><span class="eyebrow">WHAT'S HAPPENING</span><h2>Upcoming <em>events</em></h2></div><a class="text-link" href="#calendar">View calendar →</a></div><div class="event-tools"><label class="search-box" for="eventSearch"><span>⌕</span><input id="eventSearch" type="search" placeholder="Search events, categories, or organizers..."></label><div class="filters" id="filters"></div></div><div class="event-grid" id="eventGrid"></div><p class="empty-state" id="emptyState" hidden>No events match your search. Try a different keyword.</p></div></section>
+
+    <section class="countdown-section"><div class="container countdown-wrap"><div><span class="eyebrow">NEXT UP ON CAMPUS</span><h2 id="nextEventName">Loading next event...</h2><p id="nextEventInfo">Get ready for an incredible day.</p></div><div class="timer" aria-label="Countdown"><div><strong id="days">00</strong><span>Days</span></div><i>:</i><div><strong id="hours">00</strong><span>Hours</span></div><i>:</i><div><strong id="minutes">00</strong><span>Minutes</span></div><i>:</i><div><strong id="seconds">00</strong><span>Seconds</span></div></div></div></section>
+
+    <section class="section container" id="calendar"><div class="section-heading"><div><span class="eyebrow">PLAN AHEAD</span><h2>Event <em>calendar</em></h2></div><p>Tap a highlighted day to see what is on.</p></div><div class="calendar-layout"><div class="calendar-card"><div class="calendar-head"><button class="icon-btn" id="prevMonth" aria-label="Previous month">←</button><h3 id="monthLabel"></h3><button class="icon-btn" id="nextMonth" aria-label="Next month">→</button></div><div class="weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="calendar-days" id="calendarDays"></div></div><aside class="day-events"><span class="eyebrow">SELECT A DATE</span><h3 id="selectedDate">Choose a highlighted day</h3><div id="dayEventList"><p>Event days are marked with a dot on the calendar.</p></div></aside></div></section>
+
+    <section class="stats"><div class="container stat-grid"><div><strong data-target="56">0</strong><span>Total events</span></div><div><strong data-target="2840">0</strong><span>Students registered</span></div><div><strong data-target="24">0</strong><span>Clubs participating</span></div><div><strong data-target="18">0</strong><span>Workshops hosted</span></div></div></section>
+
+    <section class="section container registrations" id="registered"><div class="section-heading"><div><span class="eyebrow">YOUR PLANS</span><h2>Registered <em>events</em></h2></div><button class="text-button" id="clearRegistrations">Clear all</button></div><div class="registration-list" id="registrationList"></div></section>
+
+    <section class="section testimonials" id="about"><div class="container"><div class="section-heading"><div><span class="eyebrow">STUDENT STORIES</span><h2>Made for <em>memories</em></h2></div></div><div class="testimonial-grid"><article class="testimonial"><div class="quote">“</div><p>CampusPulse made it so easy to find events beyond my department. I joined a hackathon and met my current project team there!</p><div class="student"><span class="avatar a1">AS</span><div><b>Ananya Shah</b><small>Computer Science · 3rd Year</small></div><span class="stars">★★★★★</span></div></article><article class="testimonial"><div class="quote">“</div><p>The calendar and reminders mean I never miss a club event. It feels like the whole campus is finally in one place.</p><div class="student"><span class="avatar a2">RK</span><div><b>Rahul Kumar</b><small>Mechanical Engineering · 2nd Year</small></div><span class="stars">★★★★★</span></div></article><article class="testimonial"><div class="quote">“</div><p>Registering for workshops takes seconds. The interface is clean, friendly and genuinely useful during a busy semester.</p><div class="student"><span class="avatar a3">MI</span><div><b>Meera Iyer</b><small>Design · 4th Year</small></div><span class="stars">★★★★★</span></div></article></div></div></section>
+
+    <section class="section container faq"><div class="section-heading"><div><span class="eyebrow">NEED HELP?</span><h2>Frequently asked <em>questions</em></h2></div></div><div id="faqList"></div></section>
+
+    <section class="contact" id="contact"><div class="container contact-grid"><div class="contact-copy"><span class="eyebrow">LET'S CONNECT</span><h2>We would love to<br><em>hear from you.</em></h2><p>Have a question, an event idea, or need help getting started? Drop us a note.</p><div class="contact-details"><p><span>⌖</span> North Campus, University Road, Bengaluru 560001</p><p><span>☎</span> +91 80 4567 8900</p><p><span>✉</span> events@campuspulse.edu</p></div><div class="map-placeholder">⌖ <span>Campus location</span></div></div><form class="contact-form" id="contactForm" novalidate><div class="form-row"><label>First name<input name="firstName" required placeholder="Your first name"></label><label>Last name<input name="lastName" required placeholder="Your last name"></label></div><label>Email address<input name="contactEmail" type="email" required placeholder="you@example.com"></label><label>Message<textarea name="message" required rows="5" placeholder="How can we help?"></textarea></label><button class="btn" type="submit">Send message <span>→</span></button></form></div></section>
+  </main>
+  <footer><div class="container footer-grid"><div><a class="brand" href="#home"><span class="brand-mark">CP</span><span>Campus<span>Pulse</span></span></a><p>Making campus life more connected, one event at a time.</p><div class="socials"><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Twitter">𝕏</a></div></div><div><h4>Quick links</h4><a href="#events">Events</a><a href="#calendar">Calendar</a><a href="#registered">My registrations</a></div><div><h4>Categories</h4><a href="#events">Technical</a><a href="#events">Cultural</a><a href="#events">Sports</a></div><div><h4>Contact</h4><a href="mailto:events@campuspulse.edu">events@campuspulse.edu</a><a href="tel:+918045678900">+91 80 4567 8900</a></div></div><div class="copyright container">© 2026 CampusPulse. Built for the campus community. <span>Made with ♥</span></div></footer>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button><div class="toast" id="toast" role="status"></div>
+  <div class="modal" id="registrationModal" aria-hidden="true"><div class="modal-backdrop" data-close-modal></div><div class="modal-content"><button class="modal-close" aria-label="Close" data-close-modal>×</button><span class="eyebrow">EVENT REGISTRATION</span><h2 id="modalEventTitle">Reserve your spot</h2><p class="modal-subtitle">Fill in your details to confirm your registration.</p><form id="registrationForm" novalidate><input type="hidden" id="eventId"><div class="form-row"><label>Student name<input name="studentName" required placeholder="Full name"></label><label>Roll number<input name="rollNumber" required placeholder="e.g. 23CSE104"></label></div><div class="form-row"><label>Department<input name="department" required placeholder="Your department"></label><label>Year<select name="year" required><option value="">Select year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></label></div><div class="form-row"><label>Email<input name="email" type="email" required placeholder="you@college.edu"></label><label>Phone number<input name="phone" type="tel" required placeholder="10-digit number"></label></div><p class="form-error" id="registrationError"></p><button class="btn full-btn" type="submit">Confirm registration <span>→</span></button></form></div></div>
+  <div class="modal" id="detailsModal" aria-hidden="true"><div class="modal-backdrop" data-close-modal></div><div class="modal-content details-content"><button class="modal-close" aria-label="Close" data-close-modal>×</button><div id="detailsBody"></div></div></div>
+  <script src="script.js"></script>
+</body>
+</html>
